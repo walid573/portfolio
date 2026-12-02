@@ -11,6 +11,7 @@ A production-ready personal developer portfolio built with Next.js App Router, T
 ## 🌟 Key Highlights & Features
 
 - **Developer-Focused Dark Aesthetic**: Deep charcoal backgrounds (`#07090e`), violet-to-cyan subtle gradients, frosted-glass cards, and ambient lighting.
+- **First-Visit Intro**: A short brand reveal with the MW monogram, name, role, and live status; plays once per session on the homepage and skips reduced-motion visitors.
 - **Sticky, Blur-on-Scroll Navbar**: Smooth scrolling, active section indicators, external GitHub & LinkedIn links, and a responsive mobile menu.
 - **Hero Section**:
   - Greeting pill and headline
@@ -79,6 +80,7 @@ mohammad-walid-portfolio/
 │   ├── Experience.tsx           # Honest development journey milestones
 │   ├── Footer.tsx               # Brand credits, dynamic year, back to top
 │   ├── Hero.tsx                 # Hero headline, action buttons, portrait container
+│   ├── IntroLoader.tsx          # First-visit homepage brand reveal
 │   ├── Navbar.tsx               # Sticky responsive navigation with mobile drawer
 │   ├── ProjectCard.tsx          # Reusable project card with screenshot & links
 │   ├── Projects.tsx             # Featured projects section grid

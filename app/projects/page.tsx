@@ -165,7 +165,7 @@ export default function ProjectsPage() {
 
                       {/* Live Demo Button (Gradient Pill) */}
                       <Magnetic strength={0.2}>
-                        <ClickSpark className="relative z-20 rounded-full" sparkCount={10} color="167, 139, 250}">
+                        <ClickSpark className="relative z-20 rounded-full" sparkCount={10} color="167, 139, 250">
                           <AdvancedButton
                             variant="aurora"
                             href={project.liveUrl}
@@ -185,7 +185,7 @@ export default function ProjectsPage() {
                 <Link
                   href={`/projects/${project.slug}`}
                   aria-label={`View details for ${project.title}`}
-                  className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-400"
+                  className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-400 pointer-events-none"
                 />
               </SpotlightCard>
             ))}

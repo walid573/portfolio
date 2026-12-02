@@ -382,6 +382,135 @@ export const projectsData: ProjectData[] = [
       { label: "Deployment", value: "Vercel Production" },
     ],
   },
+  {
+    slug: "fixmate",
+    title: "FixMate",
+    tagline: "Smart Device & Home Appliance Repair Platform",
+    shortDescription:
+      "A full-stack repair service platform connecting customers with skilled technicians for smartphone, laptop, and home appliance repairs.",
+    longDescription:
+      "FixMate is a comprehensive repair service management platform designed to simplify the process of finding, booking, and managing professional repair services. It provides a centralized solution for customers, technicians, and administrators, featuring secure pay-after-service functionality and real-time repair tracking.",
+    purpose:
+      "To simplify the process of finding reliable repair professionals and ensure transparency throughout the repair journey.",
+    problemSolved:
+      "Addresses fragmentation in repair services by providing a secure, role-based platform where customers can easily find verified technicians, track jobs, and handle payments safely after service completion.",
+    image: "/images/projects/fixmate.png",
+    liveUrl: "https://fixmate-client24.vercel.app/",
+    githubUrl: "https://github.com/walid573/FixMate-Client",
+    category: "Full-Stack Web App",
+    featured: true,
+    technologies: [
+      { name: "Next.js", category: "Frontend" },
+      { name: "TypeScript", category: "Frontend" },
+      { name: "Tailwind CSS", category: "Styling" },
+      { name: "Express.js", category: "Backend" },
+      { name: "MongoDB", category: "Database" },
+      { name: "Stripe", category: "Workflow" },
+    ],
+    features: [
+      {
+        title: "Role-Based Access Control",
+        description:
+          "Distinct dashboards and permissions for Customers, Technicians, and Admins to manage the lifecycle of a repair request.",
+      },
+      {
+        title: "Pay-After-Service System",
+        description:
+          "Integrates Stripe to allow customers to pay only after the technician has verified completion, increasing platform trust.",
+      },
+      {
+        title: "Real-Time Tracking",
+        description:
+          "Comprehensive status flow from requested to completed, allowing customers to monitor the exact progress of their repair job.",
+      },
+    ],
+    challenges: [
+      {
+        title: "Secure Pay-After-Service Workflow",
+        description:
+          "Ensuring the payment amount could only be set by technicians upon job completion and verified against service records.",
+        solution:
+          "Implemented backend validation middleware that enforces booking ownership and completion status checks before initiating Stripe sessions.",
+      },
+    ],
+    improvements: [
+      {
+        title: "Reviews and Ratings",
+        description:
+          "Add verified customer feedback and star ratings for technician profiles.",
+        status: "Planned",
+      },
+    ],
+    metrics: [
+      { label: "Deployment", value: "Vercel + Atlas" },
+      { label: "Framework", value: "Next.js & Express" },
+      { label: "Database", value: "MongoDB" },
+    ],
+  },
+  {
+    slug: "studiospace",
+    title: "StudioSpace",
+    tagline: "Peer-to-Peer Creative Space Booking Marketplace",
+    shortDescription:
+      "A creative marketplace connecting space owners with creators looking for professional studio environments by the hour.",
+    longDescription:
+      "StudioSpace is a peer-to-peer booking platform for creative environments. From photography studios and film stages to music suites and podcast lounges, it provides creators with easy access to professional gear and spaces, while offering owners a way to monetize their facilities.",
+    purpose:
+      "To make booking professional creative environments as simple and transparent as possible for creators of all levels.",
+    problemSolved:
+      "Eliminates the complexity of traditional studio booking, providing dynamic hourly pricing, availability calendars, and a streamlined request-approval system for space owners.",
+    image: "/images/projects/studiospace.png",
+    liveUrl: "https://studiospace1.vercel.app/",
+    githubUrl: "https://github.com/walid573/StudioSpace-Client",
+    category: "Full-Stack Web App",
+    featured: true,
+    technologies: [
+      { name: "Next.js", category: "Frontend" },
+      { name: "TypeScript", category: "Frontend" },
+      { name: "Tailwind CSS", category: "Styling" },
+      { name: "MongoDB", category: "Database" },
+      { name: "BetterAuth", category: "Workflow" },
+    ],
+    features: [
+      {
+        title: "Interactive Booking Panel",
+        description:
+          "Custom date/time picker with dynamic hourly price calculation based on booking duration.",
+      },
+      {
+        title: "Listing Management",
+        description:
+          "Host-centric dashboards to add, edit, or delete professional studio listings with amenity tagging.",
+      },
+      {
+        title: "Secure Authentication",
+        description:
+          "Built on BetterAuth, ensuring robust session management and ownership-based access control.",
+      },
+    ],
+    challenges: [
+      {
+        title: "Hourly Booking Logic",
+        description:
+          "Managing overlapping schedules and ensuring price consistency for dynamic hour-based bookings.",
+        solution:
+          "Centralized pricing and date calculation logic in backend-validated API services to prevent client-side manipulation.",
+      },
+    ],
+    improvements: [
+      {
+        title: "Interactive Maps",
+        description:
+          "Visualize studio locations for easier geographic filtering.",
+        status: "Planned",
+      },
+    ],
+    metrics: [
+      { label: "Marketplace", value: "P2P Booking" },
+      { label: "Database", value: "MongoDB" },
+      { label: "Deployment", value: "Vercel" },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectData | undefined {

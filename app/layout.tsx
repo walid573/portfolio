@@ -84,6 +84,7 @@ export const metadata: Metadata = {
 
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ScrollKeep } from "@/components/effects/ScrollKeep";
+import { IntroLoader } from "@/components/IntroLoader";
 
 export default function RootLayout({
   children,
@@ -110,11 +111,32 @@ export default function RootLayout({
                   document.documentElement.classList.add('dark');
                 }
               } catch (_) {}
+
+              try {
+                var introSeen = sessionStorage.getItem('mw-intro-seen');
+                var reducedMotion = window.matchMedia
+                  && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var isHome = window.location.pathname === '/' || window.location.pathname === '';
+
+                if (!introSeen && isHome && !reducedMotion) {
+                  document.documentElement.classList.add('intro-playing');
+                  window.setTimeout(function () {
+                    document.documentElement.classList.remove('intro-playing');
+                    document.documentElement.classList.add('intro-seen');
+                    try { sessionStorage.setItem('mw-intro-seen', '1'); } catch (_) {}
+                  }, 2500);
+                } else {
+                  document.documentElement.classList.add('intro-seen');
+                }
+              } catch (_) {
+                document.documentElement.classList.add('intro-seen');
+              }
             `,
           }}
         />
       </head>
       <body className="min-h-screen bg-[#040508] text-slate-100 antialiased selection:bg-violet-600 selection:text-white transition-colors duration-300">
+        <IntroLoader />
         <ScrollKeep />
         <ThemeProvider>
           <MotionEnhancer />
